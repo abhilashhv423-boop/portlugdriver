@@ -119,6 +119,61 @@ export const supportTickets = pgTable('support_tickets', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
+export const driverProfiles = pgTable('driver_profiles', {
+  id: serial('id').primaryKey(),
+  uid: text('uid').notNull().unique(),
+  driverCode: text('driver_code').notNull().unique(),
+  fullName: text('full_name').notNull(),
+  phone: text('phone').notNull().default(''),
+  altPhone: text('alt_phone').notNull().default(''),
+  email: text('email').notNull(),
+  city: text('city').notNull().default(''),
+  address: text('address').notNull().default(''),
+  driverPhotoDataUrl: text('driver_photo_data_url').notNull().default(''),
+
+  // Vehicle registration details
+  vehicleType: text('vehicle_type').notNull().default('three-wheeler'),
+  vehicleNumber: text('vehicle_number').notNull().default(''),
+  vehicleMakeModel: text('vehicle_make_model').notNull().default(''),
+  vehicleYear: integer('vehicle_year'),
+  vehicleCapacityKg: integer('vehicle_capacity_kg').notNull().default(500),
+  vehicleDimensions: text('vehicle_dimensions').notNull().default(''),
+  vehicleFuelType: text('vehicle_fuel_type').notNull().default('diesel'),
+  vehiclePhotoDataUrl: text('vehicle_photo_data_url').notNull().default(''),
+
+  // Vehicle RC (TRTC / Registration Certificate) & Insurance
+  rcNumber: text('rc_number').notNull().default(''),
+  rcOwnerName: text('rc_owner_name').notNull().default(''),
+  rcExpiryDate: text('rc_expiry_date').notNull().default(''),
+  insurancePolicyNumber: text('insurance_policy_number').notNull().default(''),
+  insuranceExpiryDate: text('insurance_expiry_date').notNull().default(''),
+  rcPhotoDataUrl: text('rc_photo_data_url').notNull().default(''),
+
+  // Driving Licence (DL) details
+  dlNumber: text('dl_number').notNull().default(''),
+  dlClass: text('dl_class').notNull().default('LMV'),
+  dlIssueState: text('dl_issue_state').notNull().default(''),
+  dlExpiryDate: text('dl_expiry_date').notNull().default(''),
+  dlFrontPhotoDataUrl: text('dl_front_photo_data_url').notNull().default(''),
+  dlBackPhotoDataUrl: text('dl_back_photo_data_url').notNull().default(''),
+
+  // Registration & Duty status
+  onboardingCompleted: boolean('onboarding_completed').notNull().default(false),
+  verificationStatus: text('verification_status')
+    .notNull()
+    .default('pending_verification'), // 'draft' | 'pending_verification' | 'verified'
+  isOnline: boolean('is_online').notNull().default(false),
+  currentLat: doublePrecision('current_lat'),
+  currentLng: doublePrecision('current_lng'),
+  currentHeading: doublePrecision('current_heading'),
+  currentSpeedKmh: doublePrecision('current_speed_kmh'),
+  locationUpdatedAt: timestamp('location_updated_at'),
+
+  submittedAt: timestamp('submitted_at'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
 export const usersRelations = relations(users, ({many}) => ({
   trips: many(trips),
   walletTransactions: many(walletTransactions),
