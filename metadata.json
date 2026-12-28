@@ -1,0 +1,6 @@
+{
+  "name": "PortLug",
+  "description": "PortLug — on-demand truck, lorry, cargo loader, and luggage transport booking with Google Sign-In, live maps, route fare estimates, and Yes/No load confirmation.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
